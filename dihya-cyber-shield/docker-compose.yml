@@ -1,0 +1,15 @@
+services:
+  a7-cyber:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "file:/data/a7.db"
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      A7_API_KEY: ${A7_API_KEY:-}
+    volumes:
+      - a7-data:/data
+    restart: unless-stopped
+
+volumes:
+  a7-data:
